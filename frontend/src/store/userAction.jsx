@@ -2,6 +2,7 @@ import axios from "../APi/axiosConfig";
 import { toast } from "react-toastify";
 
 
+
 export const asyncCurrentUser = async () => {
     try{ 
         const user = await axios("/auth/me")
@@ -15,7 +16,14 @@ export const asyncCurrentUser = async () => {
 
 export const asyncLogOutUser = async () =>{
     try{    
-        await axios("/auth/logout");
+        const response = await axios("/auth/logout");
+        
+        if (response.status === 200) {
+            setuserData(null);
+            localStorage.removeItem('userData');
+            navigate("/login", { replace: true });
+            setPlaylists([]);
+        }
         toast.success("user Logged out sucessfully");
     }catch(error){
         console.log(error);
@@ -26,10 +34,11 @@ export const asyncLoginUser = async (user) => {
     try{
 
         const res = await axios.post(`/auth/login` , user) ;
-        console.log("login " , res.data.user);
+        // console.log("login " , res.data.user);
         let userdetails = res.data.user ;
         if(userdetails){
             toast.success("user login sucessfully");
+            localStorage.setItem('userData', JSON.stringify(userdetails));
             return userdetails ;
         }else{
             toast.error("wrong email or password");
@@ -52,22 +61,4 @@ export const asyncRegisterUser = async (user) => {
          console.log("con",error);
     }
 }
-
-
-// export const asyncUpdateUser = (id , user) => async (dispatch , getState)=>{
-//     try{
-//        const {data} =  await axios.patch("/user/"+id , user);
-//     }catch(error){
-//         console.log(error);
-//     }
-// }
-
-// export const asyncDeleteUser = (id) => async (dispatch , getState)=>{
-//     try{
-//         await axios.delete("/user/" + id);     
-//         dispatch(asyncLogOutUser());
-//     }catch(error){
-//         console.log(error);
-//     }
-// }
 

@@ -22,7 +22,7 @@ const sanitizeUser = (user) => {
     name: user.name,
     email: user.email,
     createdAt: user.createdAt,
-    IsAdmin: user.isUser,
+    IsAdmin: !user.isUser,
   };
 };
 
@@ -62,7 +62,7 @@ const register = async (req, res) => {
       name: name.trim(),
       email: normalizedEmail,
       password: hashedPassword,
-      isUser: IsUser,
+      isUser: IsUser === 'artist' ? false : true,
     });
 
     const token = createToken(user);

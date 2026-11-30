@@ -1,7 +1,5 @@
-
 const uploadFile = require('../services/storage.service.js')
 const SongModel = require("../models/song.model");
-
 
 const GetSongController = async (req , res)  =>{
     const {mood} = req.query;
@@ -47,6 +45,7 @@ const UploadSongController = async (req,res)=>{
             success:false
         })
     }
+
     const fileData = await uploadFile(req.file);
     console.log("filedata -> ",fileData);
     
@@ -59,9 +58,6 @@ const UploadSongController = async (req,res)=>{
     })
 
 
-// for AI mood detection  
-    // const det = await GetSongMood(fileData.url);
-    // console.log("mood " , det);
 
     res.status(201).json({
         message: "song created sucessfully",
@@ -81,7 +77,7 @@ const SearchSongController = async (req, res) => {
         }
 
         const songs = await SongModel.find({
-            title: { $regex: query, $options: 'i' } // 'i' का मतलब Case-insensitive (Small/Capital letters दोनों)
+            title: { $regex: query, $options: 'i' } 
         });
 
          res.status(200).json({
@@ -95,6 +91,8 @@ const SearchSongController = async (req, res) => {
         res.status(500).json({ message: "Internal Server Error" });
     }
 }
+
+
 
 module.exports  = {
     GetSongController,

@@ -1,8 +1,7 @@
 .player {
   position: fixed;
-  display: block;
   left: 10%;
-  bottom: -1px;
+  bottom: 0px;
 
   width: 80%;
   height: 82px;
@@ -13,7 +12,6 @@
   border-radius: 10px;
   display: flex;
   align-items: center;
-
   padding: 10px 25px;
 
   z-index: 1000;
@@ -33,16 +31,6 @@
   min-width: 0;
 }
 
-.player-song-image {
-  width: 55px;
-  height: 55px;
-
-  border-radius: 6px;
-
-  object-fit: cover;
-
-  flex-shrink: 0;
-}
 
 .player-song-info {
   min-width: 0;
@@ -74,8 +62,6 @@
 }
 
 
-/* ---------------- CENTER ---------------- */
-
 .player-center {
   width: 45%;
 
@@ -85,17 +71,18 @@
   align-items: center;
 
   gap: 7px;
+  
 }
 
 
-/* ---------------- CONTROLS ---------------- */
-
 .player-controls {
+  
   display: flex;
   align-items: center;
   justify-content: center;
-
+  
   gap: 18px;
+  
 }
 
 .player-control,
@@ -140,7 +127,6 @@
 }
 
 
-/* ---------------- PROGRESS ---------------- */
 
 .player-progress {
   width: 100%;
@@ -170,6 +156,61 @@
 
   accent-color: white;
 }
+
+
+/* Favorite Button */
+
+.player-Add-to-fav {
+  width: 25%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.player-Add-to-fav button {
+  border: none;
+  outline: none;
+  background: transparent;
+
+  color: #aaa;
+  font-size: 22px;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.player-Add-to-fav button:hover {
+  color: white;
+  transform: scale(1.15);
+}
+
+/* Active Favorite */
+
+.player-Add-to-fav button.active {
+  color: #ff4057;
+}
+
+.player-Add-to-fav button.active:hover {
+  color: #ff6577;
+}
+
+.player-Add-to-fav button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+
+@media (max-width: 768px) {
+  .player-Add-to-fav {
+    width: 10%;
+  }
+
+  .player-Add-to-fav button {
+    font-size: 19px;
+  }
+}
+
 
 
 /* ---------------- MOBILE ---------------- */

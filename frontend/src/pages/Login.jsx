@@ -23,11 +23,11 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    console.log("Login Data:", formData);
+    // console.log("Login Data:", formData);
 
     const user = await asyncLoginUser(formData);
     if(user){
-        console.log("user details " , user);
+        // console.log("user details " , user);
         setuserData(user);
         navigate("/");
     }

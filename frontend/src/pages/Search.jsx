@@ -1,7 +1,7 @@
-
 import { useContext, useEffect, useMemo, useState } from "react";
 import { songcontext } from "../Wrapper";
 import axios from "../APi/axiosConfig";
+
 
 export default function Search() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -73,6 +73,7 @@ export default function Search() {
 
   }, [searchQuery, Songs, setSongs]);
 
+  
   const play = (song) => {
   const songIndex = filteredSongs.findIndex(
     s => s._id === song._id
@@ -101,6 +102,8 @@ export default function Search() {
   // Start playing
   setIsPlaying(true);
 };
+
+  
 
   return (
     <main className="music-search-page page-shell">

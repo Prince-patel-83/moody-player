@@ -6,15 +6,17 @@ const protect = require("../middleware/auth.middleware.js");
 
 const {  GetSongController,
          UploadSongController ,
-         SearchSongController } = require('../controllers/song.controller.js');
+         SearchSongController ,
+         favSongController    } = require('../controllers/song.controller.js');
 
 
 const upload = multer({ storage: multer.memoryStorage()})
 
-router.post('/upload' , upload.single("audio"), protect ,UploadSongController )
+router.post('/upload' , upload.single("audio") , protect ,UploadSongController )
 
 router.get("/" , GetSongController);
 
 router.get('/search', SearchSongController);
+
 
 module.exports = router;

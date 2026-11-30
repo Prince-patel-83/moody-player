@@ -1,39 +1,18 @@
-
 import { useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { songcontext } from "../Wrapper.jsx";
 import axios from "../APi/axiosConfig";
 import "./Profile.css";
+import { asyncLogOutUser } from "../store/userAction.jsx";
 
 function Profile() {
   const {
     userData,
     playlists = [],
     setuserData,
-    setPlaylists,
   } = useContext(songcontext);
 
   const navigate = useNavigate();
-
-  // Logout
-  const HandleLogout = async () => {
-    try {
-      const response = await axios.get("/api/auth/logout", {
-        withCredentials: true,
-      });
-
-      if (response.status === 200) {
-        setuserData(null);
-        setPlaylists([]);
-        navigate("/login", { replace: true });
-      }
-    } catch (error) {
-      console.error(
-        "Logout Error:",
-        error.response?.data || error.message
-      );
-    }
-  };
 
   // Total songs
   const totalSongs = playlists.reduce(
@@ -66,11 +45,6 @@ function Profile() {
       )
     : "Not available";
 
-  // Favorite mood
-  const favoriteMood =
-    playlists.length > 0 && playlists[0]?.mood
-      ? playlists[0].mood
-      : "None";
 
   // User not available
   if (!userData) {
@@ -119,7 +93,7 @@ function Profile() {
 
             <button
               className="logout-btn"
-              onClick={HandleLogout}
+              onClick={asyncLogOutUser}
             >
               <i className="ri-logout-box-r-line"></i>
               Logout
@@ -167,17 +141,6 @@ function Profile() {
         {/* Statistics */}
         <section className="stats-grid">
 
-          <div className="stat-card">
-            <div className="stat-icon stat-icon-green">
-              <i className="ri-play-list-2-fill"></i>
-            </div>
-
-            <div>
-              <p>Total Playlists</p>
-              <h2>{playlists.length}</h2>
-            </div>
-          </div>
-
           {userData.IsAdmin && (
             <div className="stat-card">
               <div className="stat-icon stat-icon-amber">
@@ -191,108 +154,9 @@ function Profile() {
             </div>
           )}
 
-          <div className="stat-card">
-            <div className="stat-icon stat-icon-orange">
-              <i className="ri-heart-3-fill"></i>
-            </div>
-
-            <div>
-              <p>Favorite Mood</p>
-              <h2 className="mood-stat">
-                {favoriteMood}
-              </h2>
-            </div>
-          </div>
-
+        
         </section>
 
-        {/* Playlist Collection */}
-        <section className="playlist-section">
-
-          <div className="section-heading">
-            <div>
-              <p className="profile-eyebrow">
-                YOUR COLLECTION
-              </p>
-
-              <h2>My Songs</h2>
-
-              <p className="playlist-subtitle">
-                All the music you've collected in one place.
-              </p>
-            </div>
-
-            <Link to="/playlists" className="view-all">
-              View All
-              <i className="ri-arrow-right-line"></i>
-            </Link>
-          </div>
-
-          {playlists.length === 0 ? (
-            <div className="empty-state">
-              <div className="empty-icon">
-                <i className="ri-music-2-line"></i>
-              </div>
-
-              <h3>Your collection starts here</h3>
-
-              <p>
-                Create your first playlist and give
-                your mood a soundtrack.
-              </p>
-
-              <Link to="/playlists" className="create-btn">
-                <i className="ri-add-line"></i>
-                Explore Playlists
-              </Link>
-            </div>
-          ) : (
-            <div className="playlist-grid">
-
-              {playlists.map((playlist) => (
-                <div
-                  className="playlist-card"
-                  key={playlist._id}
-                >
-                  <div className="playlist-cover">
-                    <div className="playlist-cover-icon">
-                      <i className="ri-music-2-fill"></i>
-                    </div>
-
-                    <span className="cover-mood">
-                      {playlist.mood || "Mixed"}
-                    </span>
-                  </div>
-
-                  <div className="playlist-info">
-                    <h3>
-                      {playlist.name || "My Playlist"}
-                    </h3>
-
-                    <p>
-                      {playlist.songs?.length || 0} songs
-                    </p>
-
-                    <span className="mood-tag">
-                      <i className="ri-sparkling-2-line"></i>
-                      {playlist.mood || "Mixed"}
-                    </span>
-                  </div>
-
-                  <Link
-                    to={`/playlists/${playlist._id}`}
-                    className="playlist-open"
-                    aria-label={`Open ${playlist.name || "playlist"}`}
-                  >
-                    <i className="ri-arrow-up-right-line"></i>
-                  </Link>
-                </div>
-              ))}
-
-            </div>
-          )}
-
-        </section>
       </main>
     </div>
   );

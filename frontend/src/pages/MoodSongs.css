@@ -251,6 +251,54 @@
   line-height: 1.7;
 }
 
+
+.mood-song-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mood-like-button {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 19px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.mood-like-button:hover {
+  color: #ef4444;
+  border-color: #ef4444;
+  transform: scale(1.1);
+}
+
+.mood-like-button.liked {
+  color: #ef4444;
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.mood-like-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mood-like-button i {
+  transition: transform 0.2s ease;
+}
+
+.mood-like-button:active i {
+  transform: scale(1.3);
+}
+
+
 /* Responsive */
 
 @media (max-width: 900px) {

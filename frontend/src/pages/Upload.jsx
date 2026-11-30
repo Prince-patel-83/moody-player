@@ -24,14 +24,10 @@ const Upload = () => {
       [name]: files ? files[0] : value,
     });
 
-    // setFormData({
-    //   ...formData,
-    //   [e.target.name]: e.target.value,
-    // });
   };
 
-  // console.log(formData);
-  
+ 
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if(isLoading) return;
@@ -53,13 +49,6 @@ const Upload = () => {
       setisLoading(false);
       toast.success("song created sucessfully");
     
-      // setFormData({
-      //   title: "",
-      //   artist: "",
-      //   audio: "",
-      //   mood: "",
-      // });
-
     } catch (error) {
       console.error("Upload error:", error);
       setisLoading(false);

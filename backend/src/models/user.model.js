@@ -16,7 +16,6 @@ const userSchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
     },
-
     password: {
       type: String,
       required: true,
@@ -27,7 +26,7 @@ const userSchema = new mongoose.Schema(
       type:Boolean,
       default:true,
       required:true
-    }
+    },
   },
   {
     timestamps: true,

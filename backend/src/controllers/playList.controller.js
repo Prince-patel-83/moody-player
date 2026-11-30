@@ -57,7 +57,6 @@ const getUserPlaylists = async (req, res) => {
   }
 };
 
-
 const getPlaylistById = async (req, res) => {
   try {
     const { playlistId } = req.params;

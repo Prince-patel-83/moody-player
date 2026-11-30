@@ -127,6 +127,17 @@ img {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
 .upload-song-page {
     min-height: 100vh;
     width: 100%;
@@ -452,6 +463,18 @@ img {
         transform: rotate(360deg)
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* Search */
 .music-search-page {
@@ -1369,4 +1392,476 @@ img {
   .update-form-actions button {
     width: 100%;
   }
+}
+
+
+
+
+/* upload song */
+
+
+/* =========================================
+   RESPONSIVE DESIGN - UPLOAD SONG PAGE
+========================================= */
+
+/* Laptop */
+@media (max-width: 1200px) {
+
+    .upload-song-wrapper {
+        max-width: 100%;
+        margin: 20px auto;
+        padding: 35px 25px 50px;
+    }
+
+    .upload-song-content {
+        grid-template-columns: minmax(0, 1.4fr) minmax(250px, .8fr);
+        gap: 20px;
+    }
+
+    .upload-song-preview {
+        min-height: 430px;
+        padding: 22px;
+    }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+
+    .upload-song-wrapper {
+        margin: 0 auto;
+        padding: 35px 25px;
+    }
+
+    .upload-song-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .upload-song-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .upload-song-preview {
+        position: relative;
+        top: 0;
+        width: 100%;
+        min-height: 400px;
+        box-sizing: border-box;
+    }
+
+    .upload-preview-image {
+        width: 180px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .upload-song-page {
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .upload-song-wrapper {
+        width: 100%;
+        margin: 0;
+        padding: 25px 15px 40px;
+    }
+
+    .upload-song-heading h1 {
+        font-size: 27px;
+    }
+
+    .upload-song-heading p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .upload-song-card {
+        padding: 22px 17px;
+        border-radius: 16px;
+    }
+
+    .upload-song-card-header {
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .upload-song-card-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 21px;
+        border-radius: 13px;
+    }
+
+    .upload-song-card-header h2 {
+        font-size: 18px;
+    }
+
+    .upload-song-card-header p {
+        font-size: 12px;
+    }
+
+    .upload-song-form {
+        gap: 19px;
+    }
+
+    .upload-song-input {
+        min-height: 49px;
+        padding: 0 12px;
+        gap: 9px;
+    }
+
+    .upload-song-input input {
+        font-size: 13px;
+    }
+
+    .upload-song-file-input {
+        padding: 8px;
+    }
+
+    .upload-song-file-input input {
+        font-size: 11px;
+        max-width: 100%;
+    }
+
+    .upload-song-mood-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .upload-mood-option {
+        min-height: 75px;
+    }
+
+    .upload-song-submit {
+        min-height: 50px;
+        width: 100%;
+    }
+
+    .upload-song-preview {
+        min-height: 380px;
+        padding: 22px 17px;
+    }
+
+    .upload-preview-image {
+        width: 160px;
+        margin: 25px auto 20px;
+    }
+
+    .upload-preview-image > i {
+        font-size: 75px;
+    }
+
+    .upload-song-preview h3 {
+        font-size: 20px;
+    }
+
+    .upload-preview-wave {
+        margin-top: 18px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 380px) {
+
+    .upload-song-wrapper {
+        padding: 20px 10px 30px;
+    }
+
+    .upload-song-card {
+        padding: 19px 13px;
+    }
+
+    .upload-song-heading h1 {
+        font-size: 24px;
+    }
+
+    .upload-song-mood-grid {
+        gap: 8px;
+    }
+
+    .upload-mood-option {
+        min-height: 68px;
+    }
+
+    .upload-mood-option i {
+        font-size: 21px;
+    }
+
+    .upload-mood-option span {
+        font-size: 11px;
+    }
+
+    .upload-song-preview {
+        min-height: 350px;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN - UPDATE PROFILE
+========================================= */
+
+/* Laptop */
+@media (max-width: 1024px) {
+
+    .update-profile-page {
+        padding: 40px 25px;
+    }
+
+    .update-profile-container {
+        max-width: 750px;
+    }
+
+    .update-profile-card {
+        padding: 30px;
+    }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+
+    .update-profile-page {
+        min-height: 90vh;
+        padding: 35px 20px;
+    }
+
+    .update-profile-header {
+        gap: 15px;
+        margin-bottom: 28px;
+    }
+
+    .update-profile-header h1 {
+        font-size: 30px;
+    }
+
+    .update-header-icon {
+        width: 55px;
+        height: 55px;
+        flex-shrink: 0;
+        font-size: 25px;
+    }
+
+    .update-profile-card {
+        padding: 27px 23px;
+    }
+
+    .update-divider {
+        margin: 25px 0;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .update-profile-page {
+        padding: 28px 14px;
+    }
+
+    .update-profile-header {
+        align-items: flex-start;
+    }
+
+    .update-profile-header h1 {
+        font-size: 26px;
+        margin: 10px 0 7px;
+    }
+
+    .update-profile-header p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .update-profile-eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .update-header-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 13px;
+        font-size: 21px;
+    }
+
+    .update-profile-card {
+        padding: 22px 17px;
+        border-radius: 15px;
+    }
+
+    .update-avatar-section {
+        gap: 13px;
+    }
+
+    .update-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+
+    .update-avatar-section h3 {
+        font-size: 17px;
+    }
+
+    .update-avatar-section p {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .update-divider {
+        margin: 22px 0;
+    }
+
+    .update-form-heading {
+        margin-bottom: 22px;
+    }
+
+    .update-form-heading h2 {
+        font-size: 18px;
+    }
+
+    .update-form-heading p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .update-form-group {
+        margin-bottom: 19px;
+    }
+
+    .update-form-group label {
+        font-size: 13px;
+    }
+
+    .update-input-wrapper {
+        height: 48px;
+        padding: 0 12px;
+        gap: 10px;
+    }
+
+    .update-input-wrapper > i {
+        font-size: 17px;
+    }
+
+    .update-input-wrapper input {
+        font-size: 13px;
+        min-width: 0;
+    }
+
+    .update-form-actions {
+        flex-direction: column-reverse;
+        gap: 10px;
+        margin-top: 25px;
+    }
+
+    .update-form-actions button {
+        width: 100%;
+        min-width: 0;
+        height: 47px;
+    }
+
+    .update-profile-footer {
+        font-size: 11px;
+        text-align: center;
+        flex-wrap: wrap;
+    }
+}
+
+/* Extra Small Mobile */
+@media (max-width: 380px) {
+
+    .update-profile-page {
+        padding: 23px 10px;
+    }
+
+    .update-profile-header h1 {
+        font-size: 23px;
+    }
+
+    .update-header-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 19px;
+    }
+
+    .update-profile-card {
+        padding: 19px 13px;
+    }
+
+    .update-avatar {
+        width: 52px;
+        height: 52px;
+        font-size: 18px;
+    }
+
+    .update-form-heading h2 {
+        font-size: 17px;
+    }
+}
+
+
+/* =========================================
+   GLOBAL OVERFLOW FIX
+========================================= */
+
+.upload-song-page,
+.update-profile-page {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.upload-song-page *,
+.update-profile-page * {
+    box-sizing: border-box;
+}
+
+.upload-song-page img,
+.update-profile-page img {
+    max-width: 100%;
+}
+
+
+
+.fav-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 13px;
+  margin-top: 12px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.fav-action-btn:hover {
+  background: var(--accent);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.fav-action-btn.is-favourite {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.fav-action-btn.is-favourite:hover {
+  background: #ef4444;
+  color: white;
+}
+
+.fav-action-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
 }

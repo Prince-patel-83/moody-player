@@ -10,8 +10,7 @@ const Nav = () => {
   // true = user is NOT logged in
   // false = user IS logged in
   let show = !userData ; 
-  console.log(show , " bahar se hu" );
-
+  
   const mainLinks = [
     { to: "/", label: "Home", icon: "ri-home-4-fill", end: true   },
     { to: "/search", label: "Search", icon: "ri-search-line" },
