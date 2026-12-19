@@ -65,9 +65,9 @@ const Wrapper = ({ children }) => {
     }
   }, []);
 
-  useEffect(() => {
-    fetchFavourites();
-  }, [fetchFavourites]);
+  // useEffect(() => {
+  //   fetchFavourites();
+  // }, [fetchFavourites]);
 
   // Check favourite status
   const isFavourite = (songId) => {

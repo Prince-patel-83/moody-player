@@ -44,7 +44,7 @@ const Upload = () => {
 
       // Connect your API here
      
-      const res = await axios.post(`/api/song/upload`, data);
+      const res = await axios.post(`/songs/upload`, data);
       console.log(res);
       setisLoading(false);
       toast.success("song created sucessfully");

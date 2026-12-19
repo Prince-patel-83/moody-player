@@ -15,9 +15,10 @@ const protect = (req, res, next) => {
     const decodedToken = jwt.verify(token, process.env.JWT_SECRET);
 
     req.userId = decodedToken.userId;
- 
+    console.log("sucess")
     next();
   } catch (error) {
+    console.log("auth fail")
     return res.status(401).json({
       message: "Invalid or expired token.",
       success:false,
